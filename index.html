@@ -194,8 +194,8 @@ var modeBadge=document.getElementById('mode-badge');
 var input=document.getElementById('name-input');
 if(isLocked){
   masterPanel.hidden=true;
-  lockedNote.hidden=false;
-  modeBadge.textContent='收卡链接 · 名字已锁定';
+  lockedNote.hidden=true;
+  modeBadge.closest('.pill').style.display='none';
   applyName(lockedName);
 } else {
   input.value=currentName;
@@ -227,7 +227,7 @@ if(btnPreview) btnPreview.addEventListener('click',function(){
   applyName(input.value);
   window.location.hash='to='+encodeURIComponent(currentName);
   // hash change won't reload; switch UI to locked manually
-  masterPanel.hidden=true; lockedNote.hidden=false; modeBadge.textContent='收卡链接 · 名字已锁定（预览）';
+  masterPanel.hidden=true; lockedNote.hidden=true; modeBadge.closest('.pill').style.display='none';
   showToast('这就是收卡人看到的样子：没有改名入口');
   window.scrollTo({top:0,behavior:'smooth'});
 });
@@ -264,7 +264,7 @@ btnMusic.addEventListener('click',function(){
 
 /* Modal */
 var modal=document.getElementById('modal'), hideTimer=null;
-function openModal(){ if(hideTimer)clearTimeout(hideTimer); modal.hidden=false; requestAnimationFrame(function(){requestAnimationFrame(function(){modal.classList.add('open');});}); }
+function openModal(){ if(!player.playing){ var on=player.toggle(); btnMusic.classList.toggle('playing',on); musicLabel.textContent=on?'八音盒 · 奏响中':'八音盒 · 静音'; } if(hideTimer)clearTimeout(hideTimer); modal.hidden=false; requestAnimationFrame(function(){requestAnimationFrame(function(){modal.classList.add('open');});}); }
 function closeModal(){ modal.classList.remove('open'); if(hideTimer)clearTimeout(hideTimer); hideTimer=setTimeout(function(){ if(!modal.classList.contains('open')) modal.hidden=true; },480); }
 document.getElementById('btn-card').addEventListener('click',openModal);
 document.getElementById('btn-close').addEventListener('click',closeModal);
