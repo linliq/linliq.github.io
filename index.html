@@ -184,7 +184,7 @@ function baseUrl(){
   // Use current page address without hash/search; hash carries the locked name.
   return window.location.href.split('#')[0].split('?')[0];
 }
-function recipientUrl(){ return baseUrl()+'#to='+encodeURIComponent(currentName); }
+function recipientUrl(){ return baseUrl()+'?v=2#to='+encodeURIComponent(currentName); }
 var linkBox=document.getElementById('link-box');
 function updateLinkBox(){ if(linkBox) linkBox.textContent=recipientUrl(); }
 
