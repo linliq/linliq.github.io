@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>圣诞贺卡 · 主链接</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#f6d365; --gold-deep:#d4af37; --gold-light:#fff3c4;
+    --ink:#fdfbf7; --panel:rgba(8,20,26,.72); --line:rgba(246,211,101,.30);
+    --bottom-pad:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{
+    font-family:'Noto Serif SC',serif;color:var(--ink);
+    background:radial-gradient(circle at 50% 32%, #0b2220 0%, #05101d 48%, #02050d 100%);
+    overflow-x:hidden;
+    padding-bottom:var(--bottom-pad);
+  }
+  #christmas-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:1;cursor:grab}
+  #christmas-canvas:active{cursor:grabbing}
+  .ambient{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 15%, rgba(246,211,101,.09) 0%, transparent 55%),radial-gradient(circle at 50% 50%, transparent 55%, rgba(1,3,10,.62) 100%)}
+  .wrap{position:relative;z-index:10;max-width:1060px;margin:0 auto;padding:18px 16px 28px}
+  .topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .pill{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 14px;border-radius:999px;background:rgba(10,22,30,.58);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13px;letter-spacing:.12em;color:#fdeec0}
+  .dot{width:8px;height:8px;border-radius:50%;background:#fcd34d;box-shadow:0 0 10px #fcd34d;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .gold{background:linear-gradient(110deg,#d4af37 15%,#fff7d6 35%,#f6d365 50%,#fff 65%,#c59b27 85%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5.5s linear infinite}
+  @keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+  .hero{text-align:center;margin-top:22px;pointer-events:none}
+  .hero .en{font-family:'Cinzel Decorative',serif;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:rgba(253,230,138,.8);margin:0 0 8px}
+  .hero h1{margin:0;font-size:clamp(34px,7vw,64px);font-weight:700;letter-spacing:.12em;line-height:1.15}
+  .hero .sub{margin:10px auto 0;font-size:14px;font-weight:300;letter-spacing:.2em;color:rgba(254,243,199,.78);max-width:520px;line-height:1.7}
+  .tree-space{height:clamp(300px,46vh,430px)}
+  .dock{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  button{font-family:inherit}
+  .btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(10,22,30,.58);backdrop-filter:blur(12px);color:#fef3c7;font-size:14px;letter-spacing:.08em;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+  .btn:hover{background:rgba(246,211,101,.16)}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:linear-gradient(135deg,rgba(246,211,101,.32),rgba(212,175,55,.20));border-color:rgba(255,243,196,.7);color:#fff8dc;font-weight:600}
+  .btn.solid{background:linear-gradient(90deg,#f2c94c,#eab308);color:#1c1403;border-color:transparent;font-weight:700}
+  .hint{text-align:center;font-size:12px;letter-spacing:.14em;color:rgba(254,243,199,.55);margin:12px 0 0}
+  /* Master panel */
+  .master{margin:22px auto 0;max-width:760px;background:linear-gradient(145deg, rgba(12,26,32,.78), rgba(5,12,24,.86));border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.55)}
+  .master h2{margin:0 0 6px;font-size:20px;letter-spacing:.06em}
+  .master p{margin:0;color:rgba(254,243,199,.78);font-size:14px;line-height:1.75}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .row label{flex:1 1 220px;display:block}
+  .row label span{display:block;font-size:12px;letter-spacing:.14em;color:rgba(253,230,138,.85);margin-bottom:6px}
+  input[type="text"]{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font-size:18px;padding:10px 14px;font-family:inherit;outline:none}
+  input[type="text"]:focus{border-color:#f6d365;box-shadow:0 0 0 3px rgba(246,211,101,.22)}
+  .linkbox{margin-top:14px;border:1px dashed rgba(246,211,101,.45);border-radius:14px;padding:12px 14px;background:rgba(0,0,0,.28);word-break:break-all;font-size:13px;line-height:1.7;color:#fef9c3;min-height:48px}
+  .steps{margin:14px 0 0;padding-left:20px;color:rgba(254,243,199,.82);font-size:14px;line-height:1.9}
+  .locked-note{margin:22px auto 0;max-width:760px;text-align:center;font-size:13px;letter-spacing:.1em;color:rgba(254,243,199,.6);line-height:1.8}
+  [hidden]{display:none !important}
+  /* Modal */
+  .backdrop{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.66);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .4s}
+  .backdrop.open{opacity:1;pointer-events:auto}
+  .card{width:100%;max-width:460px;border-radius:24px;padding:26px;background:linear-gradient(145deg, rgba(14,30,36,.92), rgba(6,14,26,.95));border:1px solid var(--line);position:relative;transform:translateY(18px) scale(.96);opacity:0;transition:all .45s}
+  .backdrop.open .card{transform:none;opacity:1}
+  .card h3{margin:4px 0 0;font-size:26px;text-align:center;letter-spacing:.08em}
+  .card .body{font-size:15px;line-height:1.9;font-weight:300;color:rgba(255,251,235,.92)}
+  .close{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid transparent;background:transparent;color:#fde68a;font-size:20px;cursor:pointer}
+  .toast{position:fixed;top:74px;left:50%;transform:translate(-50%,-10px);z-index:60;opacity:0;pointer-events:none;padding:10px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;letter-spacing:.08em;color:#fef3c7;transition:all .35s;max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .eq{display:inline-flex;gap:3px;align-items:flex-end;height:14px}
+  .eq i{width:3px;height:9px;background:var(--gold);border-radius:99px;display:block}
+  .playing .eq i:nth-child(1){animation:eq .8s ease-in-out infinite alternate}
+  .playing .eq i:nth-child(2){animation:eq .6s ease-in-out .2s infinite alternate}
+  .playing .eq i:nth-child(3){animation:eq .9s ease-in-out .35s infinite alternate}
+  .playing .eq i:nth-child(4){animation:eq .7s ease-in-out .1s infinite alternate}
+  @keyframes eq{from{height:4px;opacity:.6}to{height:15px;opacity:1}}
+  @media (max-width:560px){ .row .btn{flex:1 1 100%} .tree-space{height:290px} }
+  @media (prefers-reduced-motion: reduce){ .gold{animation:none} }
+</style>
+</head>
+<body>
+<canvas id="christmas-canvas" aria-hidden="true"></canvas>
+<div class="ambient"></div>
+
+<div class="wrap">
+  <div class="topbar">
+    <span class="pill"><span class="dot"></span><span id="mode-badge">主链接 · 只有你能改名字</span></span>
+    <button class="btn" id="btn-music" type="button" aria-label="切换圣诞八音盒音乐"><span class="eq" id="eq"><i></i><i></i><i></i><i></i></span><span id="music-label">八音盒 · 静音</span></button>
+  </div>
+
+  <section class="hero">
+    <p class="en">✦ Merry Christmas, <span class="js-name">茵</span> ✦</p>
+    <h1 class="gold"><span class="js-name">茵</span> · 圣诞快乐</h1>
+    <p class="sub">愿漫天星雪与暖光，皆为你温柔点亮</p>
+  </section>
+
+  <div class="tree-space" aria-hidden="true"></div>
+
+  <div class="dock">
+    <button class="btn primary" id="btn-card" type="button">✉&nbsp; 致<span class="js-name">茵</span>的信</button>
+    <button class="btn" id="btn-scatter" type="button"><span id="scatter-label">星尘散落</span></button>
+    <button class="btn" id="btn-star" type="button">★ 点亮星愿</button>
+  </div>
+  <p class="hint">滑动旋转星空树 · 点击画面绽放金色星火</p>
+
+  <!-- MASTER ONLY: editor -->
+  <section class="master" id="master-panel" aria-label="主链接改名区">
+    <h2>主链接 · 改名字在这里</h2>
+    <p>这个页面就是你的主链接，只有打开主链接的人能看到下面这一块。你输入什么名字，贺卡里就显示什么名字；改好后点「复制收卡链接」，把复制到的完整链接粘贴到微信发送——收卡人打开的是锁定版，没有改名入口，改不了。</p>
+    <div class="row">
+      <label>
+        <span>收卡人名字</span>
+        <input type="text" id="name-input" value="茵" maxlength="12" autocomplete="off" placeholder="输入名字，例如：茵" />
+      </label>
+    </div>
+    <div class="linkbox" id="link-box">收卡链接会显示在这里</div>
+    <div class="row">
+      <button class="btn solid" id="btn-copy" type="button">复制收卡链接</button>
+      <button class="btn" id="btn-preview" type="button">预览收卡效果（锁定版）</button>
+      <button class="btn" id="btn-reset" type="button">恢复为「茵」</button>
+    </div>
+    <ol class="steps">
+      <li>在上面输入名字，贺卡会立刻跟着变。</li>
+      <li>点「复制收卡链接」，再打开微信，粘贴发送。</li>
+      <li>不要用 Muse 的分享按钮发——那个按钮只发固定网址，会丢掉你改的名字。一定要粘贴复制到的完整链接。</li>
+      <li>想换名字时，回到这个主链接重新改、重新复制发送即可。</li>
+    </ol>
+  </section>
+
+  <p class="locked-note" id="locked-note" hidden>这张贺卡的名字已锁定，收卡人只能查看，不能修改。</p>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="backdrop" id="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-label="圣诞祝福信">
+    <button class="close" id="btn-close" type="button" aria-label="关闭">✕</button>
+    <p style="text-align:center;margin:0;font-size:22px">🎄</p>
+    <p style="text-align:center;margin:6px 0 0;font-size:12px;letter-spacing:.25em;color:rgba(252,211,77,.85)">A SPECIAL HOLIDAY NOTE</p>
+    <h3 class="gold">致亲爱的<span class="js-name">茵</span></h3>
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0;opacity:.65"><span style="height:1px;width:56px;background:linear-gradient(90deg,transparent,#f6d365)"></span><span style="color:#f6d365;font-size:12px">✦</span><span style="height:1px;width:56px;background:linear-gradient(270deg,transparent,#f6d365)"></span></div>
+    <div class="body">
+      <p>冬夜渐深，星河落雪。在这充满暖意与期待的圣诞夜，愿这棵为你点亮的星光圣诞树，捎去最真挚的祝福。</p>
+      <p>愿<span class="js-name" style="color:#fcd34d;font-weight:500">茵</span>在往后的每一个朝暮里，眼底常驻星辰，心中永怀热爱；所求皆如愿，所行化坦途，被世界温柔以待。</p>
+      <p style="text-align:center;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:17px;color:rgba(253,230,138,.9)">“May your days be merry, bright, and filled with endless magic.”</p>
+    </div>
+    <div style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(254,243,199,.15);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div><div style="font-size:12px;color:rgba(253,230,138,.6);letter-spacing:.14em">专属圣诞祝福</div><div style="font-family:'Ma Shan Zheng',cursive;font-size:20px;color:#fcd34d;margin-top:2px"><span class="js-name">茵</span> · 圣诞快乐</div></div>
+      <button class="btn solid" id="btn-wish" type="button">收下祝福 ✨</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var DEFAULT_NAME='茵';
+function cleanName(v){ v=(v||'').trim().replace(/\s+/g,' '); if(!v) v=DEFAULT_NAME; if(v.length>12) v=v.slice(0,12); return v; }
+function nameFromUrl(){
+  try{
+    var h=window.location.hash||'';
+    if(h.indexOf('#to=')===0) return cleanName(decodeURIComponent(h.slice(4)));
+    if(h.indexOf('#name=')===0) return cleanName(decodeURIComponent(h.slice(6)));
+    var q=new URLSearchParams(window.location.search||'');
+    if(q.get('to')) return cleanName(q.get('to'));
+    if(q.get('name')) return cleanName(q.get('name'));
+  }catch(e){}
+  return null;
+}
+var lockedName=nameFromUrl();
+var isLocked=!!lockedName;
+var currentName=isLocked?lockedName:DEFAULT_NAME;
+
+var nameEls=document.querySelectorAll('.js-name');
+function applyName(n){
+  currentName=cleanName(n);
+  for(var i=0;i<nameEls.length;i++) nameEls[i].textContent=currentName;
+  document.title=currentName+' · 圣诞快乐 | 主链接';
+  updateLinkBox();
+}
+function baseUrl(){
+  // Use current page address without hash/search; hash carries the locked name.
+  return window.location.href.split('#')[0].split('?')[0];
+}
+function recipientUrl(){ return baseUrl()+'#to='+encodeURIComponent(currentName); }
+var linkBox=document.getElementById('link-box');
+function updateLinkBox(){ if(linkBox) linkBox.textContent=recipientUrl(); }
+
+var masterPanel=document.getElementById('master-panel');
+var lockedNote=document.getElementById('locked-note');
+var modeBadge=document.getElementById('mode-badge');
+var input=document.getElementById('name-input');
+if(isLocked){
+  masterPanel.hidden=true;
+  lockedNote.hidden=false;
+  modeBadge.textContent='收卡链接 · 名字已锁定';
+  applyName(lockedName);
+} else {
+  input.value=currentName;
+  applyName(currentName);
+  input.addEventListener('input',function(){ applyName(input.value); });
+}
+
+var toast=document.getElementById('toast'), toastTimer=null;
+function showToast(t){ toast.textContent=t; toast.classList.add('show'); if(toastTimer)clearTimeout(toastTimer); toastTimer=setTimeout(function(){toast.classList.remove('show');},3000); }
+
+function copyText(text,done){
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); done(ok);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){done(true);},fallback); } else fallback();
+}
+var btnCopy=document.getElementById('btn-copy');
+if(btnCopy) btnCopy.addEventListener('click',function(){
+  applyName(input.value);
+  copyText(recipientUrl(),function(ok){
+    showToast(ok?('已复制收卡链接，去微信粘贴发送给「'+currentName+'」吧'):'复制失败，请长按上面链接框里的链接手动复制');
+  });
+});
+var btnPreview=document.getElementById('btn-preview');
+if(btnPreview) btnPreview.addEventListener('click',function(){
+  applyName(input.value);
+  window.location.hash='to='+encodeURIComponent(currentName);
+  // hash change won't reload; switch UI to locked manually
+  masterPanel.hidden=true; lockedNote.hidden=false; modeBadge.textContent='收卡链接 · 名字已锁定（预览）';
+  showToast('这就是收卡人看到的样子：没有改名入口');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+var btnReset=document.getElementById('btn-reset');
+if(btnReset) btnReset.addEventListener('click',function(){ input.value=DEFAULT_NAME; applyName(DEFAULT_NAME); showToast('已恢复为「茵」'); });
+
+/* Music box */
+var MusicBox=function(){ this.ctx=null; this.playing=false; this.timer=null; this.i=0; this.tempo=132;
+  this.melody=[[60,1],[65,1],[65,.5],[67,.5],[65,.5],[64,.5],[62,1],[62,1],[62,1],[67,1],[67,.5],[69,.5],[67,.5],[65,.5],[64,1],[60,1],[60,1],[69,1],[69,.5],[70,.5],[69,.5],[67,.5],[65,1],[62,1],[60,.5],[60,.5],[62,1],[67,1],[64,1],[65,2],[72,1],[69,1],[67,1],[65,1],[67,2],[60,2]]; };
+MusicBox.prototype.freq=function(m){return 440*Math.pow(2,(m-69)/12);};
+MusicBox.prototype.note=function(m,d){
+  if(!this.ctx||!this.playing)return; var now=this.ctx.currentTime,f=this.freq(m);
+  var o1=this.ctx.createOscillator(),g1=this.ctx.createGain(),o2=this.ctx.createOscillator(),g2=this.ctx.createGain();
+  o1.type='sine';o1.frequency.value=f;o2.type='triangle';o2.frequency.value=f*2;
+  g1.gain.setValueAtTime(.0001,now);g1.gain.exponentialRampToValueAtTime(.14,now+.015);g1.gain.exponentialRampToValueAtTime(.0001,now+Math.max(d*1.6,.9));
+  g2.gain.setValueAtTime(.0001,now);g2.gain.exponentialRampToValueAtTime(.035,now+.01);g2.gain.exponentialRampToValueAtTime(.0001,now+.35);
+  o1.connect(g1);o2.connect(g2);g1.connect(this.ctx.destination);g2.connect(this.ctx.destination);
+  o1.start(now);o2.start(now);o1.stop(now+1.8);o2.stop(now+.5);
+};
+MusicBox.prototype.next=function(){ if(!this.playing)return; var self=this; var pair=this.melody[this.i]; var d=pair[1]*(60/this.tempo); this.note(pair[0],d); this.i=(this.i+1)%this.melody.length; this.timer=setTimeout(function(){self.next();},d*1000); };
+MusicBox.prototype.toggle=function(){
+  if(this.playing){ this.playing=false; if(this.timer)clearTimeout(this.timer); return false; }
+  try{ if(!this.ctx){ var AC=window.AudioContext||window.webkitAudioContext; this.ctx=new AC(); } if(this.ctx.state==='suspended')this.ctx.resume(); }catch(e){ return false; }
+  this.playing=true; this.next(); return true;
+};
+var player=new MusicBox();
+var btnMusic=document.getElementById('btn-music'), musicLabel=document.getElementById('music-label');
+btnMusic.addEventListener('click',function(){
+  var on=player.toggle();
+  btnMusic.classList.toggle('playing',on);
+  musicLabel.textContent=on?'八音盒 · 奏响中':'八音盒 · 静音';
+  if(on) showToast('🎵 圣诞八音盒已轻轻奏响');
+});
+
+/* Modal */
+var modal=document.getElementById('modal'), hideTimer=null;
+function openModal(){ if(hideTimer)clearTimeout(hideTimer); modal.hidden=false; requestAnimationFrame(function(){requestAnimationFrame(function(){modal.classList.add('open');});}); }
+function closeModal(){ modal.classList.remove('open'); if(hideTimer)clearTimeout(hideTimer); hideTimer=setTimeout(function(){ if(!modal.classList.contains('open')) modal.hidden=true; },480); }
+document.getElementById('btn-card').addEventListener('click',openModal);
+document.getElementById('btn-close').addEventListener('click',closeModal);
+modal.addEventListener('click',function(e){ if(e.target===modal) closeModal(); });
+
+/* Canvas particle tree (compact version of the locked card's engine) */
+var canvas=document.getElementById('christmas-canvas'), ctx=canvas.getContext('2d');
+var W=window.innerWidth,H=window.innerHeight,DPR=1;
+function resize(){ W=window.innerWidth;H=window.innerHeight;DPR=Math.min(window.devicePixelRatio||1,2); canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0); initAtmo(); }
+window.addEventListener('resize',resize);
+var PAL=[{r:255,g:236,b:179},{r:246,g:211,b:101},{r:255,g:250,b:235},{r:212,g:175,b:55},{r:52,g:211,b:153},{r:251,g:113,b:133}];
+var state={rot:0,vel:.0045,auto:.0045,tilt:.08,tTilt:.08,drag:false,lx:0,ly:0,scattered:false,boost:0,time:0};
+var tree=[],ribbon=[],snow=[],bokeh=[],bursts=[],ring=[];
+function initTree(){
+  tree=[];ribbon=[];ring=[];
+  var mobile=W<640, count=mobile?850:1250, rc=mobile?220:340, i,t,y,r,a;
+  for(i=0;i<count;i++){
+    t=Math.pow(Math.random(),.85); y=-1+t*2;
+    var tier=Math.sin(t*Math.PI*7)*.075*t;
+    var br=t*.78+tier, fill=.35+.65*Math.pow(Math.random(),.45);
+    r=Math.max(.01,br*fill); a=Math.random()*Math.PI*2;
+    var sr=1.4+Math.random()*2.4, st=Math.random()*Math.PI*2, sp=Math.acos(2*Math.random()-1);
+    var rt=Math.random(), col, size, orn=false;
+    if(rt>.88){ orn=true; col=rt>.95?PAL[5]:PAL[1]; size=2.6+Math.random()*2.1; }
+    else if(rt>.72){ col=PAL[4]; size=1.3+Math.random()*1.4; }
+    else { col=PAL[Math.floor(Math.random()*4)]; size=1.2+Math.random()*1.8; }
+    tree.push({x:Math.cos(a)*r,y:y,z:Math.sin(a)*r,hx:Math.cos(a)*r,hy:y,hz:Math.sin(a)*r,sx:sr*Math.sin(sp)*Math.cos(st),sy:sr*Math.cos(sp)*.85,sz:sr*Math.sin(sp)*Math.sin(st),col:col,size:size,orn:orn,ph:Math.random()*Math.PI*2,ts:.025+Math.random()*.045});
+  }
+  for(i=0;i<rc;i++){
+    t=i/rc; y=-.96+t*1.94; r=t*.81+.03; a=t*Math.PI*2*4.5+(i%2?Math.PI:0);
+    ribbon.push({x:Math.cos(a)*r,y:y,z:Math.sin(a)*r,hx:Math.cos(a)*r,hy:y,hz:Math.sin(a)*r,sx:Math.cos(a+.5)*(1.6+Math.random()*2),sy:(Math.random()-.5)*2.4,sz:Math.sin(a+.5)*(1.6+Math.random()*2),size:1.8+Math.sin(t*Math.PI)*1.3,ph:t*12});
+  }
+  for(i=0;i<120;i++){ ring.push({a:(i/120)*Math.PI*2,r:.65+Math.random()*.45,y:1.03+(Math.random()-.5)*.04,size:1+Math.random()*1.6,sp:.002+Math.random()*.003,ph:Math.random()*Math.PI*2}); }
+}
+function initAtmo(){
+  snow=[];bokeh=[];
+  var sc=W<640?80:130, bc=W<640?16:24, i;
+  for(i=0;i<sc;i++) snow.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.3,sy:.35+Math.random()*.95,dx:(Math.random()-.5)*.4,ph:Math.random()*Math.PI*2,al:.25+Math.random()*.65});
+  for(i=0;i<bc;i++) bokeh.push({x:Math.random()*W,y:Math.random()*H,r:18+Math.random()*48,vx:(Math.random()-.5)*.22,vy:-.1-Math.random()*.2,al:.02+Math.random()*.055,gold:Math.random()>.3,ph:Math.random()*Math.PI*2});
+}
+function burst(cx,cy,n){ n=n||40; for(var i=0;i<n;i++){ var a=Math.random()*Math.PI*2,s=1.2+Math.random()*5.2; bursts.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1.2,life:1,decay:.014+Math.random()*.018,size:1.6+Math.random()*2.6,col:PAL[Math.floor(Math.random()*4)]}); } }
+function proj(x,y,z,cY,sY,cX,sX,sc,cx,cy){ var rx=x*cY-z*sY, rz=x*sY+z*cY, ry=y*cX-rz*sX, fz=y*sX+rz*cX, f=3.2, p=f/(f+fz+1.6); return {px:cx+rx*sc*p, py:cy+ry*sc*p, z:fz, s:p}; }
+function drawStar(px,py,bs,boost){
+  var pulse=1+Math.sin(state.time*.05)*.08+boost*.45, oR=(W<640?15:20)*bs*pulse, iR=oR*.42;
+  ctx.save(); ctx.translate(px,py);
+  var hr=oR*(3.6+boost*2.2), g=ctx.createRadialGradient(0,0,0,0,0,hr);
+  g.addColorStop(0,'rgba(255,250,220,'+(.85+boost*.15)+')'); g.addColorStop(.25,'rgba(246,211,101,'+(.42+boost*.25)+')'); g.addColorStop(.6,'rgba(212,175,55,.10)'); g.addColorStop(1,'rgba(212,175,55,0)');
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(0,0,hr,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='rgba(255,248,220,'+(.55+boost*.35)+')'; ctx.lineWidth=1.4;
+  var rl=oR*(2.4+boost*1.6); ctx.beginPath(); ctx.moveTo(-rl,0); ctx.lineTo(rl,0); ctx.moveTo(0,-rl*1.15); ctx.lineTo(0,rl*1.15); ctx.stroke();
+  ctx.rotate(Math.sin(state.time*.02)*.08); ctx.beginPath();
+  for(var i=0;i<10;i++){ var r=i%2===0?oR:iR, a=i*Math.PI/5-Math.PI/2; if(i===0)ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r); else ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r); }
+  ctx.closePath(); ctx.fillStyle='#fffbeb'; ctx.shadowColor='#f6d365'; ctx.shadowBlur=18+boost*16; ctx.fill(); ctx.restore();
+}
+function animate(){
+  state.time++; ctx.clearRect(0,0,W,H);
+  if(!state.drag){ state.vel+=(state.auto-state.vel)*.04; state.rot+=state.vel; }
+  state.tilt+=(state.tTilt-state.tilt)*.06; state.boost*=.965;
+  var cY=Math.cos(state.rot),sY=Math.sin(state.rot),cX=Math.cos(state.tilt),sX=Math.sin(state.tilt);
+  var mobile=W<640, sc=Math.min(W*(mobile?.44:.34),H*.31), cx=W*.5, cy=H*(mobile?.52:.52), i,b;
+  for(i=0;i<bokeh.length;i++){ b=bokeh[i]; b.x+=b.vx;b.y+=b.vy; if(b.y<-b.r)b.y=H+b.r; if(b.x<-b.r)b.x=W+b.r; if(b.x>W+b.r)b.x=-b.r;
+    var pa=b.al*(.75+.25*Math.sin(state.time*.02+b.ph)), g=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);
+    if(b.gold){ g.addColorStop(0,'rgba(246,211,101,'+pa+')'); g.addColorStop(1,'rgba(246,211,101,0)'); } else { g.addColorStop(0,'rgba(52,211,153,'+(pa*.8)+')'); g.addColorStop(1,'rgba(52,211,153,0)'); }
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.fill(); }
+  var q=[], lerp=state.scattered?.035:.065, p,pr;
+  for(i=0;i<tree.length;i++){ p=tree[i]; var tx=state.scattered?p.sx:p.hx, ty=state.scattered?p.sy+Math.sin(state.time*.02+p.ph)*.08:p.hy, tz=state.scattered?p.sz:p.hz;
+    p.x+=(tx-p.x)*lerp;p.y+=(ty-p.y)*lerp;p.z+=(tz-p.z)*lerp; pr=proj(p.x,p.y,p.z,cY,sY,cX,sX,sc,cx,cy);
+    q.push({t:'tree',px:pr.px,py:pr.py,z:pr.z,r:p.size*pr.s,col:p.col,al:.55+.45*Math.sin(state.time*p.ts+p.ph),orn:p.orn}); }
+  for(i=0;i<ribbon.length;i++){ p=ribbon[i]; p.x+=((state.scattered?p.sx:p.hx)-p.x)*lerp;p.y+=((state.scattered?p.sy:p.hy)-p.y)*lerp;p.z+=((state.scattered?p.sz:p.hz)-p.z)*lerp; pr=proj(p.x,p.y,p.z,cY,sY,cX,sX,sc,cx,cy);
+    q.push({t:'rib',px:pr.px,py:pr.py,z:pr.z,r:p.size*pr.s,al:.65+.35*Math.sin(state.time*.06-p.ph)}); }
+  if(!state.scattered) for(i=0;i<ring.length;i++){ p=ring[i]; p.a+=p.sp; pr=proj(Math.cos(p.a)*p.r,p.y,Math.sin(p.a)*p.r,cY,sY,cX,sX,sc,cx,cy); q.push({t:'ring',px:pr.px,py:pr.py,z:pr.z,r:p.size*pr.s,al:.35+.3*Math.sin(state.time*.04+p.ph)}); }
+  q.sort(function(a,b2){return b2.z-a.z;});
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  for(i=0;i<q.length;i++){ var it=q[i]; if(it.r<=.1)continue;
+    if(it.t==='tree'){ ctx.fillStyle='rgba('+it.col.r+','+it.col.g+','+it.col.b+','+it.al+')'; ctx.beginPath(); ctx.arc(it.px,it.py,it.r,0,Math.PI*2); ctx.fill();
+      if(it.orn){ ctx.fillStyle='rgba('+it.col.r+','+it.col.g+','+it.col.b+','+(it.al*.24)+')'; ctx.beginPath(); ctx.arc(it.px,it.py,it.r*2.8,0,Math.PI*2); ctx.fill(); } }
+    else if(it.t==='rib'){ ctx.fillStyle='rgba(255,243,196,'+(it.al*.9)+')'; ctx.beginPath(); ctx.arc(it.px,it.py,it.r,0,Math.PI*2); ctx.fill(); ctx.fillStyle='rgba(246,211,101,'+(it.al*.22)+')'; ctx.beginPath(); ctx.arc(it.px,it.py,it.r*2.5,0,Math.PI*2); ctx.fill(); }
+    else { ctx.fillStyle='rgba(246,211,101,'+it.al+')'; ctx.beginPath(); ctx.arc(it.px,it.py,it.r,0,Math.PI*2); ctx.fill(); } }
+  ctx.restore();
+  var sy2=state.scattered?-1.25+Math.sin(state.time*.03)*.08:-1.04, sp2=proj(0,sy2,0,cY,sY,cX,sX,sc,cx,cy);
+  drawStar(sp2.px,sp2.py,sp2.s,state.boost);
+  for(i=0;i<snow.length;i++){ var s=snow[i]; s.y+=s.sy; s.x+=s.dx+Math.sin(state.time*.015+s.ph)*.35; if(s.y>H+5){s.y=-5;s.x=Math.random()*W;} if(s.x>W+5)s.x=-5; if(s.x<-5)s.x=W+5; ctx.fillStyle='rgba(255,252,245,'+s.al+')'; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill(); }
+  if(bursts.length){ ctx.save(); ctx.globalCompositeOperation='lighter';
+    for(i=bursts.length-1;i>=0;i--){ var bp=bursts[i]; bp.vx*=.96; bp.vy=bp.vy*.96+.065; bp.x+=bp.vx; bp.y+=bp.vy; bp.life-=bp.decay; if(bp.life<=0){bursts.splice(i,1);continue;} ctx.fillStyle='rgba('+bp.col.r+','+bp.col.g+','+bp.col.b+','+bp.life+')'; ctx.beginPath(); ctx.arc(bp.x,bp.y,bp.size*bp.life,0,Math.PI*2); ctx.fill(); }
+    ctx.restore(); }
+  requestAnimationFrame(animate);
+}
+resize(); initTree(); animate();
+
+var scatterBtn=document.getElementById('btn-scatter'), scatterLabel=document.getElementById('scatter-label');
+scatterBtn.addEventListener('click',function(){
+  state.scattered=!state.scattered;
+  scatterLabel.textContent=state.scattered?'凝聚圣诞树':'星尘散落';
+  if(!state.scattered) state.boost=.85;
+  showToast(state.scattered?'🌌 圣诞树已化作漫天星河':'🎄 星尘重新凝聚成圣诞树');
+});
+document.getElementById('btn-star').addEventListener('click',function(){
+  state.boost=1; state.vel=.035; burst(W*.5,H*.26,68); showToast('⭐ 伯利恒之星已为'+currentName+'点亮');
+});
+document.getElementById('btn-wish').addEventListener('click',function(){
+  closeModal(); state.boost=1; burst(W*.5,H*.35,75);
+  setTimeout(function(){burst(W*.32,H*.45,45);},180); setTimeout(function(){burst(W*.68,H*.45,45);},320);
+  showToast('✨ 祝福已送达，愿'+currentName+'圣诞快乐！');
+});
+var downT=0,downX=0,downY=0;
+canvas.addEventListener('pointerdown',function(e){ state.drag=true; state.lx=e.clientX; state.ly=e.clientY; downT=Date.now(); downX=e.clientX; downY=e.clientY; });
+window.addEventListener('pointermove',function(e){
+  if(!state.drag && e.pointerType==='mouse'){ state.tTilt=.08+(e.clientY/H-.5)*.22; return; }
+  if(!state.drag)return; var dx=e.clientX-state.lx, dy=e.clientY-state.ly;
+  state.rot+=dx*.0075; state.vel=dx*.004; state.tTilt=Math.max(-.28,Math.min(.42,state.tTilt+dy*.003));
+  state.lx=e.clientX; state.ly=e.clientY;
+});
+window.addEventListener('pointerup',function(e){
+  if(state.drag && Date.now()-downT<260 && Math.hypot(e.clientX-downX,e.clientY-downY)<12){ burst(e.clientX,e.clientY,36); state.boost=Math.min(1,state.boost+.35); }
+  state.drag=false;
+});
+})();
+</script>
+</body>
+</html>
