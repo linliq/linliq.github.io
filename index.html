@@ -37,7 +37,7 @@
   .hero .en{font-family:'Cinzel Decorative',serif;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:rgba(253,230,138,.8);margin:0 0 8px}
   .hero h1{margin:0;font-size:clamp(34px,7vw,64px);font-weight:700;letter-spacing:.12em;line-height:1.15}
   .hero .sub{margin:10px auto 0;font-size:14px;font-weight:300;letter-spacing:.2em;color:rgba(254,243,199,.78);max-width:520px;line-height:1.7}
-  .tree-space{height:clamp(300px,46vh,430px)}
+  .tree-space{height:clamp(360px,54vh,520px)}
   .dock{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:96px}
   button{font-family:inherit}
   .btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(10,22,30,.58);backdrop-filter:blur(12px);color:#fef3c7;font-size:14px;letter-spacing:.08em;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
@@ -76,7 +76,7 @@
   .playing .eq i:nth-child(3){animation:eq .9s ease-in-out .35s infinite alternate}
   .playing .eq i:nth-child(4){animation:eq .7s ease-in-out .1s infinite alternate}
   @keyframes eq{from{height:4px;opacity:.6}to{height:15px;opacity:1}}
-  @media (max-width:560px){ .row .btn{flex:1 1 100%} .tree-space{height:290px} }
+  @media (max-width:560px){ .row .btn{flex:1 1 100%} .tree-space{height:350px} }
   @media (prefers-reduced-motion: reduce){ .gold{animation:none} }
 </style>
 </head>
@@ -184,7 +184,7 @@ function baseUrl(){
   // Use current page address without hash/search; hash carries the locked name.
   return window.location.href.split('#')[0].split('?')[0];
 }
-function recipientUrl(){ return baseUrl()+'?v=5#to='+encodeURIComponent(currentName); }
+function recipientUrl(){ return baseUrl()+'?v=6#to='+encodeURIComponent(currentName); }
 var linkBox=document.getElementById('link-box');
 function updateLinkBox(){ if(linkBox) linkBox.textContent=recipientUrl(); }
 
@@ -273,7 +273,7 @@ modal.addEventListener('click',function(e){ if(e.target===modal) closeModal(); }
 /* Canvas particle tree (compact version of the locked card's engine) */
 var canvas=document.getElementById('christmas-canvas'), ctx=canvas.getContext('2d');
 var W=window.innerWidth,H=window.innerHeight,DPR=1;
-function resize(){ W=window.innerWidth;H=window.innerHeight;DPR=Math.min(window.devicePixelRatio||1,2); canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0); initAtmo(); }
+function resize(){ W=window.innerWidth;H=window.innerHeight;DPR=Math.min(window.devicePixelRatio||1,1.5); canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0); initAtmo(); }
 window.addEventListener('resize',resize);
 var PAL=[{r:255,g:236,b:179},{r:246,g:211,b:101},{r:255,g:250,b:235},{r:212,g:175,b:55},{r:52,g:211,b:153},{r:251,g:113,b:133}];
 var state={rot:0,vel:.0045,auto:.0045,tilt:.08,tTilt:.08,drag:false,lx:0,ly:0,scattered:false,boost:0,time:0};
@@ -324,12 +324,12 @@ function animate(){
   if(!state.drag){ state.vel+=(state.auto-state.vel)*.04; state.rot+=state.vel; }
   state.tilt+=(state.tTilt-state.tilt)*.06; state.boost*=.965;
   var cY=Math.cos(state.rot),sY=Math.sin(state.rot),cX=Math.cos(state.tilt),sX=Math.sin(state.tilt);
-  var mobile=W<640, sc=Math.min(W*(mobile?.44:.34),H*.31), cx=W*.5, cy=H*(mobile?.52:.52), i,b;
+  var mobile=W<640, sc=Math.min(W*(mobile?.60:.42),H*.40), cx=W*.5, cy=H*(mobile?.54:.52), i,b;
   for(i=0;i<bokeh.length;i++){ b=bokeh[i]; b.x+=b.vx;b.y+=b.vy; if(b.y<-b.r)b.y=H+b.r; if(b.x<-b.r)b.x=W+b.r; if(b.x>W+b.r)b.x=-b.r;
     var pa=b.al*(.75+.25*Math.sin(state.time*.02+b.ph)), g=ctx.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);
     if(b.gold){ g.addColorStop(0,'rgba(246,211,101,'+pa+')'); g.addColorStop(1,'rgba(246,211,101,0)'); } else { g.addColorStop(0,'rgba(52,211,153,'+(pa*.8)+')'); g.addColorStop(1,'rgba(52,211,153,0)'); }
     ctx.fillStyle=g; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,Math.PI*2); ctx.fill(); }
-  var gy=H*.86, gg=ctx.createRadialGradient(cx,gy,0,cx,gy,W*.46); gg.addColorStop(0,'rgba(246,211,101,.20)'); gg.addColorStop(.55,'rgba(52,211,153,.07)'); gg.addColorStop(1,'rgba(0,0,0,0)'); ctx.save(); ctx.translate(cx,gy); ctx.scale(1,.22); ctx.translate(-cx,-gy); ctx.fillStyle=gg; ctx.beginPath(); ctx.arc(cx,gy,W*.46,0,Math.PI*2); ctx.fill(); ctx.restore();
+  var gy=H*.86, gg=ctx.createRadialGradient(cx,gy,0,cx,gy,W*.46); gg.addColorStop(0,'rgba(246,211,101,.30)'); gg.addColorStop(.55,'rgba(52,211,153,.07)'); gg.addColorStop(1,'rgba(0,0,0,0)'); ctx.save(); ctx.translate(cx,gy); ctx.scale(1,.22); ctx.translate(-cx,-gy); ctx.fillStyle=gg; ctx.beginPath(); ctx.arc(cx,gy,W*.46,0,Math.PI*2); ctx.fill(); ctx.restore();
   if(Math.random()<.012&&meteors.length<3) meteors.push({x:Math.random()*W*.8+W*.15,y:Math.random()*H*.25,vx:-(5+Math.random()*4),vy:3+Math.random()*2,life:1});
   for(i=meteors.length-1;i>=0;i--){ var mt=meteors[i]; mt.x+=mt.vx; mt.y+=mt.vy; mt.life-=.012; if(mt.life<=0){meteors.splice(i,1);continue;} var mg=ctx.createLinearGradient(mt.x,mt.y,mt.x-mt.vx*14,mt.y-mt.vy*14); mg.addColorStop(0,'rgba(255,250,220,'+(.9*mt.life)+')'); mg.addColorStop(1,'rgba(246,211,101,0)'); ctx.strokeStyle=mg; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(mt.x,mt.y); ctx.lineTo(mt.x-mt.vx*14,mt.y-mt.vy*14); ctx.stroke(); }
   ctx.save(); ctx.globalCompositeOperation='lighter'; for(i=0;i<dust.length;i++){ var du=dust[i]; du.y+=du.vy; du.x+=Math.sin(state.time*.02+du.ph)*.45; if(du.y<H*.42){du.y=H+4;du.x=Math.random()*W;} ctx.fillStyle='rgba(246,211,101,'+(du.al*(.55+.45*Math.sin(state.time*.05+du.ph)))+')'; ctx.beginPath(); ctx.arc(du.x,du.y,du.r,0,Math.PI*2); ctx.fill(); } ctx.restore();
