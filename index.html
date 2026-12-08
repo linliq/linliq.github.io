@@ -45,7 +45,7 @@
   .btn:active{transform:scale(.97)}
   .btn.primary{background:linear-gradient(135deg,rgba(246,211,101,.32),rgba(212,175,55,.20));border-color:rgba(255,243,196,.7);color:#fff8dc;font-weight:600}
   .btn.solid{background:linear-gradient(90deg,#f2c94c,#eab308);color:#1c1403;border-color:transparent;font-weight:700}
-  .hint{text-align:center;font-size:12px;letter-spacing:.14em;color:rgba(254,243,199,.55);margin:54px 0 0}
+  .hint{text-align:center;font-size:12px;letter-spacing:.14em;color:rgba(254,243,199,.55);margin:118px 0 0}
   /* Master panel */
   .master{margin:22px auto 0;max-width:760px;background:linear-gradient(145deg, rgba(12,26,32,.78), rgba(5,12,24,.86));border:1px solid var(--line);border-radius:22px;padding:20px;backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.55)}
   .master h2{margin:0 0 6px;font-size:20px;letter-spacing:.06em}
@@ -184,7 +184,7 @@ function baseUrl(){
   // Use current page address without hash/search; hash carries the locked name.
   return window.location.href.split('#')[0].split('?')[0];
 }
-function recipientUrl(){ return baseUrl()+'?v=8#to='+encodeURIComponent(currentName); }
+function recipientUrl(){ return baseUrl()+'?v=9#to='+encodeURIComponent(currentName); }
 var linkBox=document.getElementById('link-box');
 function updateLinkBox(){ if(linkBox) linkBox.textContent=recipientUrl(); }
 
@@ -286,7 +286,7 @@ function initTree(){
     var tier=Math.sin(t*Math.PI*7)*.075*t;
     var br=t*.78+tier, fill=.35+.65*Math.pow(Math.random(),.45);
     r=Math.max(.01,br*fill); a=Math.random()*Math.PI*2;
-    var sr=1.4+Math.random()*2.4, st=Math.random()*Math.PI*2, sp=Math.acos(2*Math.random()-1);
+    var sr=2.0+Math.random()*3.4, st=Math.random()*Math.PI*2, sp=Math.acos(2*Math.random()-1);
     var rt=Math.random(), col, size, orn=false;
     if(rt>.88){ orn=true; col=rt>.95?PAL[5]:PAL[1]; size=2.6+Math.random()*2.1; }
     else if(rt>.72){ col=PAL[4]; size=1.3+Math.random()*1.4; }
@@ -336,7 +336,7 @@ function animate(){
   var q=[], lerp=state.scattered?.035:.065, p,pr;
   for(i=0;i<tree.length;i++){ p=tree[i]; var tx=state.scattered?p.sx:p.hx, ty=state.scattered?p.sy+Math.sin(state.time*.02+p.ph)*.08:p.hy, tz=state.scattered?p.sz:p.hz;
     p.x+=(tx-p.x)*lerp;p.y+=(ty-p.y)*lerp;p.z+=(tz-p.z)*lerp; pr=proj(p.x,p.y,p.z,cY,sY,cX,sX,sc,cx,cy);
-    var ox=0,oy=0; if(state.drag){ var ddx=pr.px-state.px, ddy=pr.py-state.py, dd=Math.hypot(ddx,ddy); if(dd<130&&dd>1){ var f=(130-dd)/130*46; ox=ddx/dd*f; oy=ddy/dd*f; } } q.push({t:'tree',px:pr.px+ox,py:pr.py+oy,z:pr.z,r:p.size*pr.s,col:p.col,al:.55+.45*Math.sin(state.time*p.ts+p.ph),orn:p.orn}); }
+    var ox=0,oy=0; if(state.drag){ var ddx=pr.px-state.px, ddy=pr.py-state.py, dd=Math.hypot(ddx,ddy); if(dd<130&&dd>1){ var f=(130-dd)/130*46; ox=ddx/dd*f; oy=ddy/dd*f; } } q.push({t:'tree',px:pr.px+ox,py:pr.py+oy,z:pr.z,r:p.size*pr.s*(state.scattered?1.9:1),col:p.col,al:.55+.45*Math.sin(state.time*p.ts+p.ph),orn:p.orn}); }
   for(i=0;i<ribbon.length;i++){ p=ribbon[i]; p.x+=((state.scattered?p.sx:p.hx)-p.x)*lerp;p.y+=((state.scattered?p.sy:p.hy)-p.y)*lerp;p.z+=((state.scattered?p.sz:p.hz)-p.z)*lerp; pr=proj(p.x,p.y,p.z,cY,sY,cX,sX,sc,cx,cy);
     q.push({t:'rib',px:pr.px,py:pr.py,z:pr.z,r:p.size*pr.s,al:.65+.35*Math.sin(state.time*.06-p.ph)}); }
   if(!state.scattered) for(i=0;i<ring.length;i++){ p=ring[i]; p.a+=p.sp; pr=proj(Math.cos(p.a)*p.r,p.y,Math.sin(p.a)*p.r,cY,sY,cX,sX,sc,cx,cy); q.push({t:'ring',px:pr.px,py:pr.py,z:pr.z,r:p.size*pr.s,al:.35+.3*Math.sin(state.time*.04+p.ph)}); }
