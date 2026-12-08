@@ -38,7 +38,7 @@
   .hero h1{margin:0;font-size:clamp(34px,7vw,64px);font-weight:700;letter-spacing:.12em;line-height:1.15}
   .hero .sub{margin:10px auto 0;font-size:14px;font-weight:300;letter-spacing:.2em;color:rgba(254,243,199,.78);max-width:520px;line-height:1.7}
   .tree-space{height:clamp(360px,54vh,520px)}
-  .dock{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:96px}
+  .dock{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:54px}
   button{font-family:inherit}
   .btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(10,22,30,.58);backdrop-filter:blur(12px);color:#fef3c7;font-size:14px;letter-spacing:.08em;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
   .btn:hover{background:rgba(246,211,101,.16)}
@@ -184,7 +184,7 @@ function baseUrl(){
   // Use current page address without hash/search; hash carries the locked name.
   return window.location.href.split('#')[0].split('?')[0];
 }
-function recipientUrl(){ return baseUrl()+'?v=6#to='+encodeURIComponent(currentName); }
+function recipientUrl(){ return baseUrl()+'?v=7#to='+encodeURIComponent(currentName); }
 var linkBox=document.getElementById('link-box');
 function updateLinkBox(){ if(linkBox) linkBox.textContent=recipientUrl(); }
 
@@ -276,7 +276,7 @@ var W=window.innerWidth,H=window.innerHeight,DPR=1;
 function resize(){ W=window.innerWidth;H=window.innerHeight;DPR=Math.min(window.devicePixelRatio||1,1.5); canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0); initAtmo(); }
 window.addEventListener('resize',resize);
 var PAL=[{r:255,g:236,b:179},{r:246,g:211,b:101},{r:255,g:250,b:235},{r:212,g:175,b:55},{r:52,g:211,b:153},{r:251,g:113,b:133}];
-var state={rot:0,vel:.0045,auto:.0045,tilt:.08,tTilt:.08,drag:false,lx:0,ly:0,scattered:false,boost:0,time:0};
+var state={rot:0,vel:.0045,auto:.0045,tilt:.08,tTilt:.08,drag:false,lx:0,ly:0,px:-999,py:-999,scattered:false,boost:0,time:0};
 var tree=[],ribbon=[],snow=[],bokeh=[],bursts=[],ring=[],meteors=[],dust=[];
 function initTree(){
   tree=[];ribbon=[];ring=[];
@@ -336,7 +336,7 @@ function animate(){
   var q=[], lerp=state.scattered?.035:.065, p,pr;
   for(i=0;i<tree.length;i++){ p=tree[i]; var tx=state.scattered?p.sx:p.hx, ty=state.scattered?p.sy+Math.sin(state.time*.02+p.ph)*.08:p.hy, tz=state.scattered?p.sz:p.hz;
     p.x+=(tx-p.x)*lerp;p.y+=(ty-p.y)*lerp;p.z+=(tz-p.z)*lerp; pr=proj(p.x,p.y,p.z,cY,sY,cX,sX,sc,cx,cy);
-    q.push({t:'tree',px:pr.px,py:pr.py,z:pr.z,r:p.size*pr.s,col:p.col,al:.55+.45*Math.sin(state.time*p.ts+p.ph),orn:p.orn}); }
+    var ox=0,oy=0; if(state.drag){ var ddx=pr.px-state.px, ddy=pr.py-state.py, dd=Math.hypot(ddx,ddy); if(dd<130&&dd>1){ var f=(130-dd)/130*46; ox=ddx/dd*f; oy=ddy/dd*f; } } q.push({t:'tree',px:pr.px+ox,py:pr.py+oy,z:pr.z,r:p.size*pr.s,col:p.col,al:.55+.45*Math.sin(state.time*p.ts+p.ph),orn:p.orn}); }
   for(i=0;i<ribbon.length;i++){ p=ribbon[i]; p.x+=((state.scattered?p.sx:p.hx)-p.x)*lerp;p.y+=((state.scattered?p.sy:p.hy)-p.y)*lerp;p.z+=((state.scattered?p.sz:p.hz)-p.z)*lerp; pr=proj(p.x,p.y,p.z,cY,sY,cX,sX,sc,cx,cy);
     q.push({t:'rib',px:pr.px,py:pr.py,z:pr.z,r:p.size*pr.s,al:.65+.35*Math.sin(state.time*.06-p.ph)}); }
   if(!state.scattered) for(i=0;i<ring.length;i++){ p=ring[i]; p.a+=p.sp; pr=proj(Math.cos(p.a)*p.r,p.y,Math.sin(p.a)*p.r,cY,sY,cX,sX,sc,cx,cy); q.push({t:'ring',px:pr.px,py:pr.py,z:pr.z,r:p.size*pr.s,al:.35+.3*Math.sin(state.time*.04+p.ph)}); }
@@ -374,12 +374,12 @@ document.getElementById('btn-wish').addEventListener('click',function(){
   showToast('✨ 祝福已送达，愿'+currentName+'圣诞快乐！');
 });
 var downT=0,downX=0,downY=0;
-canvas.addEventListener('pointerdown',function(e){ state.drag=true; state.lx=e.clientX; state.ly=e.clientY; downT=Date.now(); downX=e.clientX; downY=e.clientY; });
+window.addEventListener('pointerdown',function(e){ if(e.target.closest('button,input,.card,.master'))return; state.drag=true; state.lx=e.clientX; state.ly=e.clientY; state.px=e.clientX; state.py=e.clientY; downT=Date.now(); downX=e.clientX; downY=e.clientY; });
 window.addEventListener('pointermove',function(e){
   if(!state.drag && e.pointerType==='mouse'){ state.tTilt=.08+(e.clientY/H-.5)*.22; return; }
   if(!state.drag)return; var dx=e.clientX-state.lx, dy=e.clientY-state.ly;
   state.rot+=dx*.0075; state.vel=dx*.004; state.tTilt=Math.max(-.28,Math.min(.42,state.tTilt+dy*.003));
-  state.lx=e.clientX; state.ly=e.clientY;
+  state.lx=e.clientX; state.ly=e.clientY; state.px=e.clientX; state.py=e.clientY;
 });
 window.addEventListener('pointerup',function(e){
   if(state.drag && Date.now()-downT<260 && Math.hypot(e.clientX-downX,e.clientY-downY)<12){ burst(e.clientX,e.clientY,36); state.boost=Math.min(1,state.boost+.35); }
